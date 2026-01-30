@@ -1,0 +1,23 @@
+serviceAccount:
+  create: true
+
+config:
+  outputs: |
+    [OUTPUT]
+        Name  es
+        Match kube.*
+        Host  elasticsearch-master
+        Port  9200
+        Logstash_Format On
+        Retry_Limit False
+  filters: |
+    [FILTER]
+        Name                kubernetes
+        Match               kube.*
+        Kube_URL            https://kubernetes.default.svc:443
+        Kube_CA_File        /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+        Kube_Token_File     /var/run/secrets/kubernetes.io/serviceaccount/token
+        Merge_Log           On
+        Keep_Log            Off
+        K8S-Logging.Parser  On
+        K8S-Logging.Exclude On

@@ -1,0 +1,36 @@
+version: 2.1
+
+jobs:
+  angular_build_test:
+    docker:
+      - image: cimg/node:20.12
+    working_directory: ~/project
+    steps:
+      - checkout
+      - run:
+          name: Ensure Angular project exists
+          command: |
+            cd at2-cicd/angular
+            if [ ! -d hello-angular ]; then
+              npx -y @angular/cli@17 new hello-angular --skip-git --style=css --routing=false
+            fi
+      - run:
+          name: Install
+          command: |
+            cd at2-cicd/angular/hello-angular
+            npm ci
+      - run:
+          name: Test
+          command: |
+            cd at2-cicd/angular/hello-angular
+            npm test -- --watch=false
+      - run:
+          name: Build
+          command: |
+            cd at2-cicd/angular/hello-angular
+            npm run build
+
+workflows:
+  build_and_test:
+    jobs:
+      - angular_build_test

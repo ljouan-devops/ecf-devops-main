@@ -1,0 +1,21 @@
+replicas: 1
+minimumMasterNodes: 1
+
+# IMPORTANT: pas de PVC (on évite EBS CSI + blocages)
+persistence:
+  enabled: false
+
+# Anti-affinity soft sinon ça bloque sur petit cluster
+antiAffinity: "soft"
+
+# Ressources ultra light (corrige ton Insufficient memory)
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 500m
+    memory: 512Mi
+
+# JVM light
+esJavaOpts: "-Xms256m -Xmx256m"

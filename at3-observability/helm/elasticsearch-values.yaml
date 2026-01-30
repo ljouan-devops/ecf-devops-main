@@ -1,0 +1,16 @@
+replicas: 1
+
+esJavaOpts: "-Xms384m -Xmx384m"
+
+resources:
+  requests:
+    cpu: "100m"
+    memory: "768Mi"
+  limits:
+    cpu: "500m"
+    memory: "768Mi"
+
+# Optionnel mais conseillé pour alléger ES
+extraEnvs:
+  - name: xpack.ml.enabled
+    value: "false"

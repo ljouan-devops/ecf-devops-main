@@ -1,0 +1,21 @@
+replicas: 1
+
+persistence:
+  enabled: false
+
+volumeClaimTemplate: {}
+
+esJavaOpts: "-Xms256m -Xmx256m"
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 512Mi
+  limits:
+    cpu: 500m
+    memory: 768Mi
+
+# pour cluster minimal
+extraEnvs:
+  - name: discovery.type
+    value: single-node
